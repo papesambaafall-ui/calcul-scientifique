@@ -1,0 +1,22 @@
+import numpy as np
+import mecanique_fluides as mf
+
+engine = mf.FluidEngine(1000.0, 1e-3)
+print('reynolds scalar', engine.reynolds(1.0, 0.1))
+print('reynolds array', engine.reynolds(np.linspace(0.1,1.0,5), 0.1).shape)
+print('couche', engine.couche_limite_blasius(np.linspace(0,1,5), 1.0)['delta'].shape)
+print('profil', engine.profil_poiseuille(0.1,n=10)[0].shape)
+print('debit', engine.debit_poiseuille(0.05, -10))
+print('frottement', engine.pertes_charge_darcy(1.0, 1.0, 0.1, 0.0001))
+fs = mf.FluidStaticEngine(1000.0, 9.81)
+print('pression alt', fs.pression_altitude(np.linspace(0,1,5)).shape)
+print('flottabilite', fs.flottabilite_sphere(0.1, 800.0))
+print('metacentre', fs.metacentre(0.1, 0.01, 0.2))
+print('cp cylindre', fs.pression_cylindre_Cp(np.linspace(0,2*np.pi,20)).shape)
+fk = mf.FluidKinematicsEngine(1000.0)
+X,Y = np.meshgrid(np.linspace(-1,1,10), np.linspace(-1,1,10))
+print('source2d', fk.source_2d(1.0,X,Y)[0].shape)
+print('cylindre potentiel', fk.cylindre_potentiel(0.1,1.0,0.0,X,Y)[0].shape)
+fd = mf.FluidDynamicsAdvEngine(1000.0,1e-3)
+print('profil turbulent', fd.profil_turbulent_log(np.linspace(0.0001,0.1,10),0.2).shape)
+print('Cp NACA', fd.Cp_profil_NACA(5.0, np.linspace(-0.99,0.99,10))[0].shape)
